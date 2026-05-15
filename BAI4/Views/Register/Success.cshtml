@@ -1,0 +1,97 @@
+@*
+    View cho trang Đăng ký thành công
+    Hiệu ứng animation và giao diện đẹp mắt
+*@
+@{
+    ViewData["Title"] = "Đăng ký thành công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 mt-5">
+                <div class="card-body p-5 text-center">
+                    @* Icon thành công với animation *@
+                    <div class="success-icon-container mb-4">
+                        <div class="success-circle">
+                            <svg class="checkmark" viewBox="0 0 52 52">
+                                <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                                <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    @* Tiêu đề *@
+                    <h2 class="text-success fw-bold mb-3 success-title">Đăng ký thành công!</h2>
+                    
+                    @* Thông báo *@
+                    <p class="text-muted mb-4 success-message">
+                        Chúc mừng bạn đã đăng ký tài khoản thành công. 
+                        Cảm ơn bạn đã tham gia cùng chúng tôi!
+                    </p>
+
+                    @* Thông tin tài khoản (nếu có) *@
+                    @if (ViewBag.Username != null)
+                    {
+                        <div class="account-info p-3 bg-light rounded-3 mb-4">
+                            <p class="mb-1"><strong>Tên đăng nhập:</strong> @ViewBag.Username</p>
+                            <p class="mb-0"><strong>Email:</strong> @ViewBag.Email</p>
+                        </div>
+                    }
+
+                    @* Các nút hành động *@
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg fw-semibold">
+                            <span class="btn-text"> Quay về trang chủ</span>
+                            <span class="btn-icon">→</span>
+                        </a>
+                        <a href="#" class="btn btn-outline-secondary btn-lg fw-semibold">
+                            <span class="btn-text">Đăng nhập ngay</span>
+                            <span class="btn-icon">→</span>
+                        </a>
+                    </div>
+
+                    @* Confetti effect container *@
+                    <div class="confetti-container" id="confetti"></div>
+                </div>
+            </div>
+
+            @* Thông tin bổ sung *@
+            <div class="text-center mt-4 success-footer">
+                <small class="text-muted">
+                    Một email xác nhận đã được gửi đến hộp thư của bạn (nếu có).
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Hiệu ứng confetti khi trang load
+        document.addEventListener('DOMContentLoaded', function() {
+            createConfetti();
+        });
+
+        function createConfetti() {
+            const container = document.getElementById('confetti');
+            const colors = ['#28a745', '#0d6efd', '#ffc107', '#dc3545', '#17a2b8', '#6f42c1'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    container.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+    </script>
+}

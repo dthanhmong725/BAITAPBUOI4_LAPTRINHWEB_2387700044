@@ -1,0 +1,58 @@
+@*
+    View xác nhận xóa công việc
+    Sử dụng Tag Helpers và Bootstrap 5
+*@
+
+@model BAI4.Models.Todo
+@{
+    ViewData["Title"] = "Xóa công việc";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><span class="me-2">🗑️</span> Xác nhận xóa</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-danger fw-semibold">Bạn có chắc chắn muốn xóa công việc này không?</p>
+                    
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 fw-semibold">@Html.DisplayNameFor(model => model.Id)</dt>
+                        <dd class="col-sm-8">@Model.Id</dd>
+
+                        <dt class="col-sm-4 fw-semibold">@Html.DisplayNameFor(model => model.Title)</dt>
+                        <dd class="col-sm-8">@Model.Title</dd>
+
+                        <dt class="col-sm-4 fw-semibold">@Html.DisplayNameFor(model => model.IsCompleted)</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.IsCompleted)
+                            {
+                                <span class="badge bg-success">Đã hoàn thành ✓</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Chưa hoàn thành</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer text-center">
+                    @using (Html.BeginForm("Delete", "Todo", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.Id)
+                        
+                        <button type="submit" class="btn btn-danger me-2">
+                            <span class="me-1">🗑️</span> Xóa
+                        </button>
+                    }
+                    <a asp-controller="Todo" asp-action="Index" class="btn btn-secondary">
+                        <span class="me-1">←</span> Quay trở lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

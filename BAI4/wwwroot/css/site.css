@@ -1,0 +1,565 @@
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  margin-bottom: 60px;
+}
+
+/* Form enhancements */
+.form-control {
+  border-radius: 8px;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.form-control-lg {
+  padding: 14px 18px;
+  font-size: 1rem;
+}
+
+/* Button enhancements */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Card enhancements */
+.card {
+  border-radius: 16px;
+  border: none;
+}
+
+/* Navbar enhancement */
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Validation messages */
+.text-danger {
+  color: #dc3545 !important;
+}
+
+/* ========================================
+   SUCCESS PAGE ANIMATIONS
+   ======================================== */
+
+/* Success Icon Animation */
+.success-icon-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+}
+
+.success-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: inline-block;
+    background: #d4edda;
+    position: relative;
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.checkmark {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.checkmark-circle {
+    stroke: #28a745;
+    stroke-width: 2;
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check {
+    stroke: #28a745;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.4s forwards;
+}
+
+@keyframes stroke {
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes scaleIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Success Title Animation */
+.success-title {
+    animation: slideUpFade 0.5s ease-out 0.3s both;
+}
+
+.success-message {
+    animation: slideUpFade 0.5s ease-out 0.5s both;
+}
+
+/* Success Button Animations */
+.success-page .btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.success-page .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.success-page .btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========================================
+   ERROR PAGE ANIMATIONS
+   ======================================== */
+
+/* Error Icon Animation */
+.error-icon-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+}
+
+.error-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: inline-block;
+    background: #f8d7da;
+    position: relative;
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.error-icon {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.error-circle-path {
+    stroke: #dc3545;
+    stroke-width: 2;
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.error-line {
+    stroke: #dc3545;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.4s forwards;
+}
+
+/* Error Title Animation */
+.error-title {
+    animation: slideUpFade 0.5s ease-out 0.3s both;
+}
+
+.error-alert {
+    animation: slideUpFade 0.5s ease-out 0.5s both;
+}
+
+/* Shake Animation for Error */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* ========================================
+   CONFETTI ANIMATION
+   ======================================== */
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+/* ========================================
+   SHARED ANIMATIONS
+   ======================================== */
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-up-fade {
+    animation: slideUpFade 0.5s ease-out forwards;
+}
+
+/* Button Hover Effects */
+.btn-lg {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-lg:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-lg .btn-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.btn-lg:hover .btn-icon {
+    transform: translateX(5px);
+}
+
+/* Account Info Box */
+.account-info {
+    animation: slideUpFade 0.5s ease-out 0.7s both;
+    transition: all 0.3s ease;
+}
+
+.account-info:hover {
+    background-color: #e9ecef !important;
+    transform: scale(1.02);
+}
+
+/* Tips Section */
+.tips-section {
+    animation: slideUpFade 0.5s ease-out 0.7s both;
+}
+
+/* Error Details */
+.error-details {
+    animation: slideUpFade 0.5s ease-out 0.7s both;
+    transition: all 0.3s ease;
+}
+
+.error-details:hover {
+    background-color: #f8f9fa !important;
+}
+
+/* Pulse Animation for Icons */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(40, 167, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+    }
+}
+
+.success-circle {
+    animation: pulse 2s infinite;
+}
+
+/* Error Pulse */
+@keyframes errorPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(220, 53, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+}
+
+.error-circle {
+    animation: errorPulse 2s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    html {
+        font-size: 13px;
+    }
+    
+    .success-icon-container,
+    .error-icon-container {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .checkmark,
+    .error-icon {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* ========================================
+   TODO LIST STYLES
+   ======================================== */
+
+/* Table enhancements for Todo */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table thead.table-primary {
+    background-color: #0d6efd !important;
+    color: white;
+}
+
+.table thead th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 1rem 0.75rem !important;
+    border: none !important;
+}
+
+.table tbody td {
+    padding: 0.875rem 0.75rem !important;
+    vertical-align: middle;
+    border-color: #e9ecef;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa !important;
+}
+
+/* Completed todo styling */
+.table tbody tr.completed {
+    background-color: #f8fff8;
+}
+
+.table tbody tr.completed td {
+    opacity: 0.7;
+}
+
+/* Action links */
+.table .text-decoration-none {
+    transition: all 0.2s ease;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+.table .text-decoration-none:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Checkbox styling */
+.form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+/* Card header backgrounds */
+.card-header.bg-primary {
+    background-color: #0d6efd !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+.card-header.bg-warning {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+.card-header.bg-info {
+    background-color: #0dcaf0 !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+.card-header.bg-danger {
+    background-color: #dc3545 !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+/* Card footer */
+.card-footer {
+    background-color: #fff;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Definition list styling */
+dl.row {
+    margin-bottom: 0;
+}
+
+dl dt {
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed #e9ecef;
+    color: #6c757d;
+}
+
+dl dd {
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed #e9ecef;
+}
+
+dl dt:last-child,
+dl dd:last-child {
+    border-bottom: none;
+}
+
+/* Empty state */
+.text-muted.py-4 {
+    font-style: italic;
+}
+
+/* Badge enhancements */
+.badge {
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+/* Success button */
+.btn-success {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+    border-color: #146c43;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
+}
+
+/* Warning button */
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+}
+
+.btn-warning:hover {
+    background-color: #ffca2c;
+    border-color: #ffca2c;
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+/* Danger button */
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #bb2d3b;
+    border-color: #b02a37;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* Secondary button */
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #5c636a;
+    border-color: #565e64;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}

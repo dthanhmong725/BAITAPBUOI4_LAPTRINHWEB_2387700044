@@ -1,0 +1,21 @@
+@*
+    ViewBag là một property của Controller dùng để truyền dữ liệu từ Controller sang View
+    ViewData cũng có chức năng tương tự nhưng dùng key-value dictionary
+*@
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container py-5">
+    <div class="text-center">
+        <h1 class="display-4 fw-bold text-primary mb-4">Chào mừng đến BAI4</h1>
+        <p class="lead text-muted mb-4">Đây là trang web ASP.NET Core MVC đầu tiên của bạn</p>
+        
+        <div class="mt-5">
+            <a asp-controller="Register" asp-action="Index" class="btn btn-primary btn-lg px-5 py-3 fw-semibold">
+                Đăng ký ngay
+            </a>
+        </div>
+    </div>
+</div>

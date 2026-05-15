@@ -1,0 +1,100 @@
+@*
+    View cho trang Đăng ký thất bại
+    Hiệu ứng animation và thông báo lỗi rõ ràng
+*@
+@{
+    ViewData["Title"] = "Đăng ký thất bại";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    // Lấy thông báo lỗi từ ViewBag
+    var errorMessage = ViewBag.ErrorMessage ?? "Đã có lỗi xảy ra trong quá trình đăng ký. Vui lòng thử lại.";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 mt-5">
+                <div class="card-body p-5 text-center">
+                    @* Icon thất bại với animation *@
+                    <div class="error-icon-container mb-4">
+                        <div class="error-circle">
+                            <svg class="error-icon" viewBox="0 0 52 52">
+                                <circle class="error-circle-path" cx="26" cy="26" r="25" fill="none"/>
+                                <line class="error-line error-line-1" x1="18" y1="18" x2="34" y2="34"/>
+                                <line class="error-line error-line-2" x1="34" y1="18" x2="18" y2="34"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    @* Tiêu đề *@
+                    <h2 class="text-danger fw-bold mb-3 error-title">Đăng ký không thành công!</h2>
+                    
+                    @* Thông báo lỗi *@
+                    <div class="alert alert-danger error-alert" role="alert">
+                        <p class="mb-0 error-message">
+                            @errorMessage
+                        </p>
+                    </div>
+
+                    @* Chi tiết lỗi (nếu có) *@
+                    @if (ViewBag.ErrorDetails != null)
+                    {
+                        <div class="error-details p-3 bg-light rounded-3 mb-4 text-start">
+                            <h6 class="fw-bold mb-2">Chi tiết:</h6>
+                            <ul class="mb-0 ps-3">
+                                @foreach (var error in ViewBag.ErrorDetails)
+                                {
+                                    <li class="text-muted small">@error</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    @* Gợi ý sửa lỗi *@
+                    <div class="tips-section p-3 bg-warning bg-opacity-10 rounded-3 mb-4 text-start">
+                        <h6 class="fw-bold text-warning mb-2">
+                            <span class="tip-icon">💡</span> Một số gợi ý:
+                        </h6>
+                        <ul class="mb-0 ps-3 small">
+                            <li>Kiểm tra lại thông tin đăng ký</li>
+                            <li>Tên đăng nhập phải từ 3-20 ký tự</li>
+                            <li>Email phải hợp lệ và chưa được sử dụng</li>
+                            <li>Mật khẩu phải có ít nhất 6 ký tự</li>
+                            <li>Mật khẩu xác nhận phải trùng khớp</li>
+                        </ul>
+                    </div>
+
+                    @* Các nút hành động *@
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Register" asp-action="Index" class="btn btn-danger btn-lg fw-semibold">
+                            <span class="btn-text">Thử đăng ký lại</span>
+                            <span class="btn-icon">↺</span>
+                        </a>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg fw-semibold">
+                            <span class="btn-text">Quay về trang chủ</span>
+                            <span class="btn-icon">→</span>
+                        </a>
+                    </div>
+
+                    @* Hỗ trợ *@
+                    <div class="support-section mt-4">
+                        <small class="text-muted">
+                            Cần hỗ trợ? <a href="#" class="text-decoration-none">Liên hệ chúng tôi</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Hiệu ứng rung khi trang load
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.querySelector('.card');
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 500);
+        });
+    </script>
+}

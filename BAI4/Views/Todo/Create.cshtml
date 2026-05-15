@@ -1,0 +1,71 @@
+@*
+    View tạo mới công việc
+    Sử dụng Tag Helpers và Bootstrap 5
+*@
+
+@model BAI4.Models.Todo
+@{
+    ViewData["Title"] = "Tạo mới công việc";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><span class="me-2">+</span> Tạo mới công việc</h4>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("Create", "Todo", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Id, new { @class = "form-label fw-semibold" })
+                            @Html.TextBoxFor(m => m.Id, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Nhập mã công việc",
+                                type = "number"
+                            })
+                            @Html.ValidationMessageFor(m => m.Id, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Title, new { @class = "form-label fw-semibold" })
+                            @Html.TextBoxFor(m => m.Title, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Nhập tên công việc"
+                            })
+                            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.IsCompleted, new { @class = "form-label fw-semibold" })
+                            <div class="form-check">
+                                @Html.CheckBoxFor(m => m.IsCompleted, new { @class = "form-check-input" })
+                                @Html.LabelFor(m => m.IsCompleted, "Đã hoàn thành", new { @class = "form-check-label" })
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <span class="me-1">✓</span> Tạo mới
+                            </button>
+                        </div>
+                    }
+
+                    <div class="text-center mt-3">
+                        @Html.ActionLink("Quay trở lại", "Index", "Todo", null, new { @class = "text-decoration-none" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* Render partial view cho validation scripts *@
+    <partial name="_ValidationScriptsPartial" />
+}
